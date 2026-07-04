@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SHOPLINE — Cartes produit stylisées, mode et sneakers.">
+  <title>SHOPLINE — Cartes produit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="images/shopline.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- En-tête boutique -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#catalogue" class="brand">
+        <img
+          src="images/shopline.svg"
+          alt="Phlox Shop"
+          class="brand-logo"
+          width="140"
+          height="24">
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="#catalogue">Boutique</a></li>
+          <li><a href="#catalogue">Promotions</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenu principal -->
+  <main>
+
+    <!-- Catalogue : cartes produit 300×400 px -->
+    <section id="catalogue" class="catalog" aria-labelledby="catalogue-title">
+      <div class="container">
+        <header class="catalog-header">
+          <h1 id="catalogue-title">SHOPLINE</h1>
+          <p>Mode, sneakers et streetwear — sélection du moment</p>
+        </header>
+
+        <ul class="product-grid">
+
+          <li>
+            <!-- Carte 1 — Promo -->
+            <article class="product-card product-card--promo" aria-labelledby="produit-sneakers">
+              <div class="product-card__media">
+                <span class="product-badge product-badge--promo">Promo</span>
+                <img
+                  src="images/image8-removebg-preview.png"
+                  alt="Baskets Addict Club noires et blanches"
+                  width="300"
+                  height="180">
+              </div>
+              <div class="product-card__body">
+                <div class="product-rating" role="img" aria-label="Note 4,5 sur 5 étoiles">
+                  <span class="star star--full" aria-hidden="true"></span>
+                  <span class="star star--full" aria-hidden="true"></span>
+                  <span class="star star--full" aria-hidden="true"></span>
+                  <span class="star star--full" aria-hidden="true"></span>
+                  <span class="star star--half" aria-hidden="true"></span>
+                </div>
+                <h2 id="produit-sneakers" class="product-name">Baskets Addict Club AC</h2>
+                <p class="product-desc">Semelle chunky, mesh respirant et logo AC sur le côté.</p>
+                <p class="product-price">
+                  <span class="product-price-old"><data value="110000">110 000 FCFA</data></span>
+                  <data value="89000">89 000 FCFA</data>
+                </p>
+                <div class="product-actions">
+                  <button type="button" class="btn btn-cart">Ajouter au panier</button>
+                  <button type="button" class="btn btn-fav" aria-label="Ajouter Baskets Addict Club AC aux favoris">♥</button>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <!-- Carte 2 — En stock -->
+            <article class="product-card" aria-labelledby="produit-hoodie">
+              <div class="product-card__media">
+                <span class="product-badge product-badge--stock">En stock</span>
+                <img
+                  src="images/image5-removebg-preview.png"
+                  alt="Hoodie streetwear gris"
+                  width="300"
+                  height="180">
+              </div>
+              <div class="product-card__body">
+                <div class="product-rating" role="img" aria-label="Note 5 sur 5 étoiles">
+                  <span class="star star--full" aria-hidden="true"></span>
+                  <span class="star star--full" aria-hidden="true"></span>
+                  <span class="star star--full" aria-hidden="true"></span>
+                  <span class="star star--full" aria-hidden="true"></span>
+                  <span class="star star--full" aria-hidden="true"></span>
+                </div>
+                <h2 id="produit-hoodie" class="product-name">Hoodie Street Pro</h2>
+                <p class="product-desc">Coton premium, coupe oversize et capuche doublée.</p>
+                <p class="product-price">
+                  <data value="45000">45 000 FCFA</data>
+                </p>
+                <div class="product-actions">
+                  <button type="button" class="btn btn-cart">Ajouter au panier</button>
+                  <button type="button" class="btn btn-fav" aria-label="Ajouter Hoodie Street Pro aux favoris">♥</button>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <!-- Carte 3 — Promo -->
+            <article class="product-card product-card--promo" aria-labelledby="produit-veste">
+              <div class="product-card__media">
+                <span class="product-badge product-badge--promo">Promo</span>
+                <img
+                  src="images/image7-removebg-preview.png"
+                  alt="Veste légère sport déperlante"
+                  width="300"
+                  height="180">
+              </div>
+              <div class="product-card__body">
+                <div class="product-rating" role="img" aria-label="Note 4,5 sur 5 étoiles">
+                  <span class="star star--full" aria-hidden="true"></span>
+                  <span class="star star--full" aria-hidden="true"></span>
+                  <span class="star star--full" aria-hidden="true"></span>
+                  <span class="star star--full" aria-hidden="true"></span>
+                  <span class="star star--half" aria-hidden="true"></span>
+                </div>
+                <h2 id="produit-veste" class="product-name">Veste Windbreaker</h2>
+                <p class="product-desc">Légère, déperlante et idéale pour la mi-saison.</p>
+                <p class="product-price">
+                  <span class="product-price-old"><data value="38000">38 000 FCFA</data></span>
+                  <data value="29500">29 500 FCFA</data>
+                </p>
+                <div class="product-actions">
+                  <button type="button" class="btn btn-cart">Ajouter au panier</button>
+                  <button type="button" class="btn btn-fav" aria-label="Ajouter Veste Windbreaker aux favoris">♥</button>
+                </div>
+              </div>
+            </article>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pied de page -->
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 SHOPLINE </p>
+      <address>
+        <a href="mailto:saintmlg@icloud.com">saintmlg@icloud.com</a>
+      </address>
+    </div>
+  </footer>
+
+</body>
+</html>

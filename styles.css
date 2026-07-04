@@ -1,0 +1,412 @@
+/* --- 1. Variables CSS (palette) --- */
+:root {
+  --primary-color: #f42c37;
+  --primary-dark: #d91e28;
+  --accent-yellow: #fec62e;
+  --accent-green: #2dcc6f;
+  --ink: #191919;
+  --ink-muted: #6b6b6b;
+  --surface: #ffffff;
+  --surface-alt: #f4f4f4;
+  --gray-light: #eeeeee;
+  --border: rgba(25, 25, 25, 0.08);
+
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 18px 45px rgba(0, 0, 0, 0.12);
+
+  --card-width: 300px;
+  --card-height: 400px;
+  --radius: 16px;
+  --radius-pill: 999px;
+  --font: "Poppins", "Segoe UI", system-ui, sans-serif;
+
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+}
+
+/* --- 2. Reset & box model --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--surface-alt);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1, h2, p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+address {
+  font-style: normal;
+}
+
+.container {
+  width: min(1140px, calc(100% - var(--space-4)));
+  margin-inline: auto;
+}
+
+/* --- 3. En-tête --- */
+.site-header {
+  padding: var(--space-2) 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  display: block;
+  height: 1.65rem;
+  width: auto;
+}
+
+.main-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.main-nav a {
+  display: inline-block;
+  padding: var(--space-1) var(--space-2);
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.main-nav a:hover {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+/* --- 4. Catalogue --- */
+.catalog {
+  padding: var(--space-4) 0 var(--space-5, 40px);
+}
+
+.catalog-header {
+  margin-bottom: var(--space-3);
+  text-align: center;
+}
+
+.catalog-header h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.catalog-header p {
+  margin-top: var(--space-1);
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+
+/* --- 5. Grille & cartes 300×400 --- */
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+}
+
+.product-grid > li {
+  display: flex;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  width: var(--card-width);
+  height: var(--card-height);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+  transform: scale(1.03);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.product-card--promo {
+  border-color: rgba(244, 44, 55, 0.35);
+}
+
+.product-card__media {
+  position: relative;
+  flex-shrink: 0;
+  height: 185px;
+  padding: var(--space-2);
+  background: var(--gray-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-card__media img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.35s ease;
+}
+
+.product-card:hover .product-card__media img {
+  transform: scale(1.08);
+}
+
+.product-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: var(--space-2) 18px 18px;
+  gap: 6px;
+}
+
+/* --- 6. Badges --- */
+.product-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.product-badge--promo {
+  background: var(--primary-color);
+  color: #fff;
+}
+
+.product-badge--stock {
+  background: var(--accent-green);
+  color: #fff;
+}
+
+/* --- 7. Étoiles --- */
+.product-rating {
+  display: flex;
+  gap: 2px;
+}
+
+.star {
+  width: 0.8rem;
+  height: 0.8rem;
+  background: #ccc;
+  clip-path: polygon(
+    50% 0%,
+    61% 35%,
+    98% 35%,
+    68% 57%,
+    79% 91%,
+    50% 70%,
+    21% 91%,
+    32% 57%,
+    2% 35%,
+    39% 35%
+  );
+}
+
+.star--full {
+  background: var(--accent-yellow);
+}
+
+.star--half {
+  background: linear-gradient(90deg, var(--accent-yellow) 50%, #ccc 50%);
+}
+
+/* --- 8. Texte & prix --- */
+.product-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.product-desc {
+  flex: 1;
+  color: var(--ink-muted);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.product-price {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.product-price-old {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-decoration: line-through;
+}
+
+/* --- 9. Boutons --- */
+.product-actions {
+  display: flex;
+  gap: var(--space-1);
+  margin-top: 6px;
+}
+
+.btn-cart {
+  flex: 1;
+  padding: 9px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-color);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-cart:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.btn-fav {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-fav:hover {
+  color: var(--primary-color);
+  border-color: rgba(244, 44, 55, 0.35);
+  transform: scale(1.08);
+}
+
+/* --- 10. Variations :nth-child (3 cartes) --- */
+.product-grid > li:nth-child(1) .product-card__media {
+  background: #f8f8f8;
+}
+
+.product-grid > li:nth-child(2) .btn-cart {
+  background: var(--ink);
+}
+
+.product-grid > li:nth-child(2) .btn-cart:hover {
+  background: #333;
+}
+
+.product-grid > li:nth-child(3) .product-price {
+  color: var(--accent-green);
+}
+
+/* --- 11. Pied de page --- */
+.site-footer {
+  padding: var(--space-3) 0;
+  background: var(--ink);
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.site-footer p {
+  margin-bottom: var(--space-1);
+}
+
+.site-footer address a {
+  color: #fec62e;
+}
+
+.site-footer address a:hover {
+  color: #fff;
+}
+
+/* --- 12. Accessibilité & responsive --- */
+.main-nav a:focus-visible,
+.btn-cart:focus-visible,
+.btn-fav:focus-visible,
+.site-footer a:focus-visible {
+  outline: 3px solid rgba(244, 44, 55, 0.45);
+  outline-offset: 2px;
+}
+
+@media (max-width: 680px) {
+  .product-card {
+    width: min(var(--card-width), 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card,
+  .product-card__media img,
+  .btn-cart,
+  .btn-fav {
+    transition: none;
+  }
+
+  .product-card:hover {
+    transform: none;
+  }
+}
